@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriMRE | Sistema de Gestión Clínica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- PANTALLA DE LOGIN -->
+<div id="loginView" class="login-overlay">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="logo-mark">N</div>
+            <h1>NutriMRE</h1>
+            <p>Sistema de gestión clínica</p>
+        </div>
+        <div class="login-body">
+            <div class="input-field">
+                <label>Nutriólogo a cargo</label>
+                <input type="text" id="nutriNombre" value="Paty Chapoy" autocomplete="off" placeholder="Nombre completo">
+            </div>
+            <button id="ingresarBtn" class="btn-login">Acceder al sistema</button>
+            <div id="loginError" class="alert-error">Ingrese un nombre válido</div>
+        </div>
+        <div class="login-footer">
+            <span>Clínica de nutrición</span>
+        </div>
+    </div>
+</div>
+
+<!-- PANEL PRINCIPAL DASHBOARD -->
+<div id="dashboardView" class="dashboard-wrapper" style="display: none;">
+    <!-- BARRA SUPERIOR -->
+    <div class="top-bar">
+        <div class="logo-area">
+            <div class="logo-symbol">N</div>
+            <div class="logo-text">
+                <span class="logo-title">NutriMRE</span>
+                <span class="logo-subtitle">Nutrición clínica</span>
+            </div>
+        </div>
+        <div class="user-area">
+            <div class="user-profile">
+                <span class="user-role">Nutriólogo</span>
+                <span class="user-name" id="displayNutri">---</span>
+            </div>
+            <button id="clearAllDataBtn" class="btn-icon-danger">Reiniciar datos</button>
+            <button id="logoutBtn" class="btn-icon-secondary">Cerrar sesión</button>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="main-container">
+        <!-- SECCIÓN PACIENTES -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Registro antropométrico</h2>
+                <span class="badge-primary">Nuevo paciente</span>
+            </div>
+            <div class="panel-body">
+                <div class="form-grid">
+                    <div class="full-width">
+                        <input type="text" id="pacNombre" placeholder="Nombre completo">
+                    </div>
+                    <div class="three-col">
+                        <input type="number" id="pacEdad" placeholder="Edad (años)">
+                        <input type="number" id="pacPeso" placeholder="Peso (kg)" step="any">
+                        <input type="number" id="pacAltura" placeholder="Altura (m)" step="any">
+                    </div>
+                    <button id="guardarPacienteBtn" class="btn-outline-primary">Registrar paciente</button>
+                    <div id="pacienteMsg" class="message-info"></div>
+                </div>
+            </div>
+
+            <div class="panel-header secondary">
+                <h2>Pacientes activos</h2>
+                <span class="counter" id="pacientesCount">0</span>
+            </div>
+            <div class="panel-body no-padding-top">
+                <div id="listaPacientes" class="patient-list"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN CONSULTAS -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Registro de consulta</h2>
+                <span class="badge-primary">Nueva consulta</span>
+            </div>
+            <div class="panel-body">
+                <div class="form-grid">
+                    <div class="full-width">
+                        <select id="selectPacienteConsulta">
+                            <option value="">-- Seleccionar paciente --</option>
+                        </select>
+                    </div>
+                    <div class="two-col">
+                        <input type="date" id="fechaConsulta">
+                        <input type="time" id="horaConsulta">
+                    </div>
+                    <div class="full-width">
+                        <textarea id="evolucion" rows="2" placeholder="Evolución clínica"></textarea>
+                    </div>
+                    <div class="full-width">
+                        <textarea id="planAlimentacion" rows="2" placeholder="Plan de alimentación"></textarea>
+                    </div>
+                    <div class="button-row">
+                        <button id="crearConsultaBtn" class="btn-primary">Guardar consulta</button>
+                        <button id="cancelarEdicionConsulta" class="btn-outline-secondary" style="display: none;">Cancelar edición</button>
+                    </div>
+                    <div id="consultaMsg" class="message-info"></div>
+                </div>
+            </div>
+
+            <div class="panel-header secondary">
+                <h2>Historial clínico</h2>
+                <span class="badge-light">Reciente primero</span>
+            </div>
+            <div class="panel-body no-padding-top">
+                <div id="historialConsultas" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
